@@ -1,0 +1,1 @@
+## 2024-05-18 - Auth Forms Accessibility Improvements | Learning: Auth forms lacked proper id and for attributes on labels/inputs, and one toggle button was missing a specific aria-label. | Action: Added id and for attributes to all inputs in login and register pages, and specified a unique aria-label for confirm password toggle.
