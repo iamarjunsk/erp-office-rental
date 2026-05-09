@@ -1,0 +1,1 @@
+## 2024-05-09 - Django Aggregates vs Count **Learning:** Replaced multiple `.count()` queries on `MaintenanceRequest` with a single `.aggregate()` call using `Count` and `Q` filters, reducing query count from 7 down to 1. **Action:** Apply `.aggregate()` with conditional `Count(filter=Q(...))` when calculating complex statistics derived from the same model.
