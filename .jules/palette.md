@@ -1,0 +1,1 @@
+## 2024-05-12 - Form Accessibility (A11y) Improvements | Learning: Login form lacked explicit label connections and screen-reader accessible toggle buttons. | Action: Add `for` and `id` attributes to input fields and `aria-label` to the password visibility toggle in login.vue.
