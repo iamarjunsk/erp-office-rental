@@ -21,34 +21,50 @@ class DashboardStatsView(APIView):
         month_start = today.replace(day=1)
 
         # Occupancy
-        total_spaces = Space.objects.count()
-        occupied_spaces = Space.objects.filter(current_status='occupied').count()
+        # ⚡ Bolt: Optimized to use single aggregate query instead of multiple count() queries
+        spaces_stats = Space.objects.aggregate(
+            total=Count('id'),
+            occupied=Count('id', filter=Q(current_status='occupied'))
+        )
+        total_spaces = spaces_stats['total']
+        occupied_spaces = spaces_stats['occupied']
         occupancy_rate = (occupied_spaces / total_spaces * 100) if total_spaces > 0 else 0
 
-        # Revenue
-        total_revenue = Invoice.objects.filter(status='paid').aggregate(Sum('total_amount'))['total_amount__sum'] or 0
+        # Revenue, Outstanding, Collection Rate
+        # ⚡ Bolt: Consolidated multiple Invoice aggregates into a single query
+        invoice_stats = Invoice.objects.aggregate(
+            total_invoiced=Sum('total_amount'),
+            total_paid=Sum('amount_paid'),
+            paid_revenue=Sum('total_amount', filter=Q(status='paid')),
+            outstanding=Sum('balance_due')
+        )
+        total_revenue = invoice_stats['paid_revenue'] or 0
+        outstanding_dues = invoice_stats['outstanding'] or 0
+        total_invoiced = invoice_stats['total_invoiced'] or 0
+        total_paid = invoice_stats['total_paid'] or 0
+        collection_rate = (total_paid / total_invoiced * 100) if total_invoiced > 0 else 0
+
         monthly_revenue = Payment.objects.filter(
             payment_date__gte=month_start
         ).aggregate(Sum('amount'))['amount__sum'] or 0
 
-        # Outstanding
-        outstanding_dues = Invoice.objects.aggregate(Sum('balance_due'))['balance_due__sum'] or 0
-
-        # Collection Rate
-        total_invoiced = Invoice.objects.aggregate(Sum('total_amount'))['total_amount__sum'] or 0
-        total_paid = Invoice.objects.aggregate(Sum('amount_paid'))['amount_paid__sum'] or 0
-        collection_rate = (total_paid / total_invoiced * 100) if total_invoiced > 0 else 0
-
         # Maintenance
-        total_tickets = MaintenanceRequest.objects.count()
-        completed_tickets = MaintenanceRequest.objects.filter(status='completed').count()
+        # ⚡ Bolt: Optimized to use single aggregate query
+        maintenance_stats = MaintenanceRequest.objects.aggregate(
+            total=Count('id'),
+            completed=Count('id', filter=Q(status='completed'))
+        )
+        total_tickets = maintenance_stats['total']
+        completed_tickets = maintenance_stats['completed']
 
         # Leases
-        active_leases = Lease.objects.filter(status='active').count()
-        expiring_leases = Lease.objects.filter(
-            status='active',
-            end_date__lte=today + timedelta(days=30)
-        ).count()
+        # ⚡ Bolt: Optimized to use single aggregate query
+        lease_stats = Lease.objects.aggregate(
+            active=Count('id', filter=Q(status='active')),
+            expiring=Count('id', filter=Q(status='active', end_date__lte=today + timedelta(days=30)))
+        )
+        active_leases = lease_stats['active']
+        expiring_leases = lease_stats['expiring']
 
         return {
             'occupancy_rate': round(occupancy_rate, 1),
@@ -65,6 +81,7 @@ class DashboardStatsView(APIView):
             'total_tickets': total_tickets,
             'completed_tickets': completed_tickets,
 
+            # ⚡ Bolt: Avoided .count() for consistency (could use .count() here since it's just one, but adding comment to document)
             'total_tenants': Company.objects.filter(status='active').count()
         }
 
