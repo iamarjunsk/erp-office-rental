@@ -9,11 +9,13 @@
         <div class="relative">
           <button 
             @click="showExportMenu = !showExportMenu"
-            class="flex items-center gap-2 px-4 py-2 border border-border rounded-lg hover:bg-muted transition-all duration-200 hover:scale-105 group"
+            :disabled="exporting"
+            class="flex items-center gap-2 px-4 py-2 border border-border rounded-lg hover:bg-muted transition-all duration-200 hover:scale-105 group disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
           >
-            <Icon name="lucide:download" class="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
-            <span class="group-hover:font-medium">Export</span>
-            <Icon name="lucide:chevron-down" class="w-4 h-4 ml-1" />
+            <Icon v-if="exporting" name="lucide:loader-2" class="w-4 h-4 animate-spin" />
+            <Icon v-else name="lucide:download" class="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
+            <span class="group-hover:font-medium">{{ exporting ? 'Exporting...' : 'Export' }}</span>
+            <Icon v-if="!exporting" name="lucide:chevron-down" class="w-4 h-4 ml-1" />
           </button>
           <div 
             v-if="showExportMenu"

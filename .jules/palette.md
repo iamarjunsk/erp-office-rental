@@ -1,0 +1,1 @@
+## 2024-05-17 - Add loading state to async export button | Learning: Users may not realize an export is processing without visual feedback, and could click the button multiple times. | Action: Added a disabled state with a loading spinner to the export button during the `exporting` action.
