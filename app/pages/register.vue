@@ -1,14 +1,14 @@
 <template>
     <div
-        class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+        class="min-h-screen flex items-center justify-center bg-background text-foreground">
         <div class="w-full max-w-md mx-4">
             <!-- Logo/Brand -->
             <div class="text-center mb-8">
                 <div class="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
                     <Icon name="lucide:building-2" class="w-8 h-8 text-primary" />
                 </div>
-                <h1 class="text-3xl font-bold text-white">Create Account</h1>
-                <p class="text-slate-400 mt-2">Join OfficeERP today</p>
+                <h1 class="text-3xl font-bold text-foreground">Create Account</h1>
+                <p class="text-muted-foreground mt-2">Join OfficeERP today</p>
             </div>
 
             <!-- Register Card -->

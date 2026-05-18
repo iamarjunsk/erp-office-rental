@@ -1,14 +1,14 @@
 <template>
     <div
-        class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+        class="min-h-screen flex items-center justify-center bg-background text-foreground">
         <div class="w-full max-w-md mx-4">
             <!-- Logo/Brand -->
             <div class="text-center mb-8">
                 <div class="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
                     <Icon name="lucide:building-2" class="w-8 h-8 text-primary" />
                 </div>
-                <h1 class="text-3xl font-bold text-white">OfficeERP</h1>
-                <p class="text-slate-400 mt-2">Sign in to your account</p>
+                <h1 class="text-3xl font-bold text-foreground">OfficeERP</h1>
+                <p class="text-muted-foreground mt-2">Sign in to your account</p>
             </div>
 
             <!-- Loading State -->
@@ -42,7 +42,7 @@
                                 placeholder="••••••••"
                                 class="w-full pl-12 pr-12 py-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                                 required />
-                            <button type="button" @click="showPassword = !showPassword"
+                            <button type="button" @click="showPassword = !showPassword" aria-label="Toggle password visibility"
                                 class="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
                                 <Icon :name="showPassword ? 'lucide:eye-off' : 'lucide:eye'" class="w-5 h-5" />
                             </button>
@@ -93,7 +93,7 @@
             </div>
 
             <!-- Footer -->
-            <p class="text-center mt-6 text-sm text-slate-500">
+        <p class="text-center mt-6 text-sm text-muted-foreground">
                 © 2024 OfficeERP. All rights reserved.
             </p>
         </div>
