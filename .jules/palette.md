@@ -1,0 +1,1 @@
+## 2024-05-24 - Enhance login screen accessibility and async feedback | Learning: Users experienced missing feedback for demo accounts and poor accessibility on login fields. | Action: Added loading spinners for demo buttons, ARIA labels for password toggles, and disabled states during auth requests.
