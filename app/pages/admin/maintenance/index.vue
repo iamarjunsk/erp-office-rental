@@ -141,20 +141,34 @@
               <td class="px-4 py-3 text-sm">{{ formatDate(ticket.created_at) }}</td>
               <td class="px-4 py-3 text-sm">
                 <div class="flex items-center gap-2">
-                  <button 
-                    @click="viewRequest(ticket)"
-                    class="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-all duration-200 hover:scale-110 group"
-                    title="View"
-                  >
-                    <Icon name="lucide:eye" class="w-4 h-4 transition-transform group-hover:scale-110" />
-                  </button>
-                  <button 
-                    @click="editRequest(ticket)"
-                    class="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-all duration-200 hover:scale-110 group"
-                    title="Edit"
-                  >
-                    <Icon name="lucide:pencil" class="w-4 h-4 transition-transform group-hover:rotate-12" />
-                  </button>
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger as-child>
+                        <button
+                          @click="viewRequest(ticket)"
+                          class="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-all duration-200 hover:scale-110 group"
+                          aria-label="View request"
+                        >
+                          <Icon name="lucide:eye" class="w-4 h-4 transition-transform group-hover:scale-110" />
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent>View request</TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger as-child>
+                        <button
+                          @click="editRequest(ticket)"
+                          class="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-all duration-200 hover:scale-110 group"
+                          aria-label="Edit request"
+                        >
+                          <Icon name="lucide:pencil" class="w-4 h-4 transition-transform group-hover:rotate-12" />
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent>Edit request</TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
                 </div>
               </td>
             </tr>
