@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from django_filters.rest_framework import DjangoFilterBackend
 from django.db.models import Sum, Count, Q
 from django.utils import timezone
-from .models import Vendor, PurchaseRequisition, PurchaseOrder
+from .models import Vendor, PurchaseRequisition, PurchaseOrder, PurchaseOrderItem
 from .serializers import (
     VendorSerializer,
     PurchaseRequisitionListSerializer,
@@ -299,6 +299,13 @@ class PurchaseOrderViewSet(viewsets.ModelViewSet):
                 status=status.HTTP_400_BAD_REQUEST
             )
         
+        # Only super_admin, admin, and manager can approve
+        if request.user.role not in ['super_admin', 'admin', 'manager']:
+            return Response(
+                {'error': 'You do not have permission to approve purchase orders'},
+                status=status.HTTP_403_FORBIDDEN
+            )
+        
         po.status = 'approved'
         po.approved_by = request.user
         po.approved_at = timezone.now()
@@ -312,9 +319,22 @@ class PurchaseOrderViewSet(viewsets.ModelViewSet):
         """Send PO to vendor"""
         po = self.get_object()
         
+        # Auto-approve for admin/manager if PO is still draft or pending_approval
+        if po.status in ['draft', 'pending_approval']:
+            if request.user.role in ['super_admin', 'admin', 'manager']:
+                po.status = 'approved'
+                po.approved_by = request.user
+                po.approved_at = timezone.now()
+                po.save()
+            else:
+                return Response(
+                    {'error': 'PO must be approved before sending'},
+                    status=status.HTTP_400_BAD_REQUEST
+                )
+        
         if po.status not in ['approved', 'sent']:
             return Response(
-                {'error': 'PO must be approved before sending'},
+                {'error': 'PO cannot be sent in current status'},
                 status=status.HTTP_400_BAD_REQUEST
             )
         
@@ -347,7 +367,7 @@ class PurchaseOrderViewSet(viewsets.ModelViewSet):
                 item = po.items.get(id=item_id)
                 item.received_quantity = received_qty
                 item.save()
-            except PurchaseOrder.items.through.model.DoesNotExist:
+            except PurchaseOrderItem.DoesNotExist:
                 continue
         
         po.update_received_status()

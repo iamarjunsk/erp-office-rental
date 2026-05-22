@@ -11,6 +11,7 @@ interface User {
     full_name: string;
     phone: string;
     department: string;
+    departments: string[];
     role: "super_admin" | "admin" | "manager" | "staff";
     profile_image: string | null;
     is_active: boolean;

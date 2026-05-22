@@ -73,12 +73,12 @@
                 <!-- Demo Accounts -->
                 <div class="space-y-2">
                     <p class="text-sm text-muted-foreground text-center mb-3">Quick login for demo:</p>
-                    <button @click="loginAs('admin@officeerp.com', 'admin123')"
+                    <button type="button" @click="loginAs('admin@officeerp.com', 'admin123')"
                         class="w-full py-2.5 border border-border rounded-lg hover:bg-muted transition-colors text-sm flex items-center justify-center gap-2">
                         <Icon name="lucide:shield" class="w-4 h-4" />
                         Login as Admin
                     </button>
-                    <button @click="loginAs('manager@officeerp.com', 'manager123')"
+                    <button type="button" @click="loginAs('manager@officeerp.com', 'manager123')"
                         class="w-full py-2.5 border border-border rounded-lg hover:bg-muted transition-colors text-sm flex items-center justify-center gap-2">
                         <Icon name="lucide:user" class="w-4 h-4" />
                         Login as Manager
@@ -139,7 +139,8 @@ const handleLogin = async () => {
 }
 
 const loginAs = async (email: string, password: string) => {
-    form.value = { email, password }
+    form.value.email = email
+    form.value.password = password
     await handleLogin()
 }
 </script>

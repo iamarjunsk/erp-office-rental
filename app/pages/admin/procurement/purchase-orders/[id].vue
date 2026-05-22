@@ -28,7 +28,16 @@
           Download PDF
         </button>
         <button
-          v-if="po.status === 'draft'"
+          v-if="canApprove && ['draft', 'pending_approval'].includes(po.status)"
+          @click="approvePO"
+          :disabled="approving"
+          class="flex items-center gap-2 px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 disabled:opacity-50"
+        >
+          <Icon name="lucide:check-circle" class="w-4 h-4" />
+          {{ approving ? 'Approving...' : 'Approve' }}
+        </button>
+        <button
+          v-if="po.status === 'approved'"
           @click="sendToVendor"
           :disabled="sending"
           class="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 disabled:opacity-50"
@@ -267,7 +276,7 @@
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-border">
-                  <tr v-for="(item, index) in receiptForm.items" :key="index">
+                  <tr v-for="item in receiptForm.items" :key="item.itemId">
                     <td class="px-3 py-2">{{ item.itemName }}</td>
                     <td class="px-3 py-2 text-center">{{ item.orderedQty }}</td>
                     <td class="px-3 py-2 text-center">{{ item.previouslyReceived }}</td>
@@ -328,10 +337,20 @@ const { data: po, refresh: refreshPO } = await useFetch(`${API_BASE}/purchase-or
 
 const showReceiptModal = ref(false)
 const sending = ref(false)
+const approving = ref(false)
+
+const { user } = useAuth()
+const { error: showError, success: showSuccess } = useToast()
+
+const canApprove = computed(() => {
+  return ['super_admin', 'admin', 'manager'].includes(user.value?.role || '')
+})
 
 const getStatusClass = (status: string) => {
   const classes: Record<string, string> = {
     draft: 'bg-gray-100 text-gray-700',
+    pending_approval: 'bg-orange-100 text-orange-700',
+    approved: 'bg-purple-100 text-purple-700',
     sent: 'bg-blue-100 text-blue-700',
     acknowledged: 'bg-cyan-100 text-cyan-700',
     partially_received: 'bg-amber-100 text-amber-700',
@@ -361,16 +380,17 @@ const receiptForm = ref({
   receiptDate: new Date().toISOString().split('T')[0],
   grnNumber: '',
   notes: '',
-  items: [] as { itemName: string; orderedQty: number; previouslyReceived: number; receiveNow: number }[]
+  items: [] as { itemId: number; itemName: string; orderedQty: number; previouslyReceived: number; receiveNow: number }[]
 })
 
 // Initialize receipt form when modal opens
 watch(showReceiptModal, (isOpen) => {
   if (isOpen && po.value?.items) {
     receiptForm.value.items = po.value.items.map((item: any) => ({
+      itemId: item.id,
       itemName: item.item_name,
-      orderedQty: item.quantity,
-      previouslyReceived: item.received_quantity || 0,
+      orderedQty: Number(item.quantity) || 0,
+      previouslyReceived: Number(item.received_quantity) || 0,
       receiveNow: 0
     }))
   }
@@ -379,11 +399,22 @@ watch(showReceiptModal, (isOpen) => {
 const submitReceipt = async () => {
   try {
     const items = receiptForm.value.items
-      .filter(item => item.receiveNow > 0)
+      .filter(item => Number(item.receiveNow) > 0)
       .map(item => ({
-        itemId: po.value?.items.find((i: any) => i.item_name === item.itemName)?.id,
-        receivedQuantity: item.previouslyReceived + item.receiveNow
+        itemId: item.itemId,
+        receivedQuantity: Number(item.previouslyReceived) + Number(item.receiveNow)
       }))
+
+    if (items.length === 0) {
+      showError('No items', 'Please enter a quantity to receive for at least one item')
+      return
+    }
+
+    const hasMissingId = items.some(i => !i.itemId)
+    if (hasMissingId) {
+      showError('Invalid Item', 'Could not identify one or more items. Please close and reopen the modal.')
+      return
+    }
 
     const { error } = await useFetch(`${API_BASE}/purchase-orders/${route.params.id}/receive/`, {
       method: 'POST',
@@ -392,14 +423,37 @@ const submitReceipt = async () => {
     })
 
     if (error.value) {
-      console.error('Error recording receipt:', error.value)
+      const msg = error.value.data?.error || 'Failed to record receipt'
+      showError('Receipt Failed', msg)
       return
     }
 
+    showSuccess('Receipt Recorded', 'Items have been received successfully')
     showReceiptModal.value = false
     await refreshPO()
   } catch (err) {
-    console.error('Error recording receipt:', err)
+    showError('Error', 'An unexpected error occurred while recording receipt')
+  }
+}
+
+const approvePO = async () => {
+  approving.value = true
+  try {
+    const { error } = await useFetch(`${API_BASE}/purchase-orders/${route.params.id}/approve/`, {
+      method: 'POST',
+      headers: authHeaders()
+    })
+
+    if (error.value) {
+      const msg = error.value.data?.error || 'Failed to approve purchase order'
+      showError('Approval Failed', msg)
+      return
+    }
+
+    showSuccess('Approved', 'Purchase order has been approved')
+    await refreshPO()
+  } finally {
+    approving.value = false
   }
 }
 
@@ -412,10 +466,12 @@ const sendToVendor = async () => {
     })
 
     if (error.value) {
-      console.error('Error sending PO:', error.value)
+      const msg = error.value.data?.error || 'Failed to send purchase order'
+      showError('Send Failed', msg)
       return
     }
 
+    showSuccess('Sent', 'Purchase order has been sent to vendor')
     await refreshPO()
   } finally {
     sending.value = false

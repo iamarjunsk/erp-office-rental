@@ -152,11 +152,13 @@ const filteredOrders = computed(() => {
 const getStatusClass = (status: string) => {
   const classes: Record<string, string> = {
     draft: 'bg-gray-100 text-gray-700',
+    pending_approval: 'bg-orange-100 text-orange-700',
+    approved: 'bg-purple-100 text-purple-700',
     sent: 'bg-blue-100 text-blue-700',
     acknowledged: 'bg-cyan-100 text-cyan-700',
     partially_received: 'bg-amber-100 text-amber-700',
     received: 'bg-green-100 text-green-700',
-    closed: 'bg-purple-100 text-purple-700',
+    closed: 'bg-slate-100 text-slate-700',
   }
   return classes[status] || 'bg-gray-100 text-gray-700'
 }
@@ -166,7 +168,7 @@ const formatDate = (date: string) => date ? new Date(date).toLocaleDateString('e
 const formatNumber = (num: any) => Number(num || 0).toLocaleString('en-IN')
 
 const recordReceipt = (id: number) => {
-  navigateTo(`/admin/procurement/purchase-orders/${id}/receive`)
+  navigateTo(`/admin/procurement/purchase-orders/${id}`)
 }
 
 const downloadPDF = async (id: number) => {

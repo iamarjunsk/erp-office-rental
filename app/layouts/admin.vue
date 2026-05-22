@@ -72,18 +72,40 @@ const isActive = (href: string) => {
   return route.path.startsWith(href)
 }
 
-const navigation = [
-  { name: 'Dashboard', href: '/admin', icon: 'lucide:layout-dashboard' },
-  { name: 'Properties', href: '/admin/properties', icon: 'lucide:building' },
-  { name: 'Spaces', href: '/admin/spaces', icon: 'lucide:door-open' },
-  { name: 'Leases', href: '/admin/leases', icon: 'lucide:file-text' },
-  { name: 'Companies', href: '/admin/companies', icon: 'lucide:briefcase' },
-  { name: 'Procurement', href: '/admin/procurement', icon: 'lucide:shopping-cart' },
-  { name: 'Assets', href: '/admin/assets', icon: 'lucide:package' },
-  { name: 'Billing', href: '/admin/billing', icon: 'lucide:credit-card' },
-  { name: 'Maintenance', href: '/admin/maintenance', icon: 'lucide:wrench' },
-  { name: 'Bookings', href: '/admin/bookings', icon: 'lucide:calendar' },
-  { name: 'Users', href: '/admin/users', icon: 'lucide:users' },
-  { name: 'Reports', href: '/admin/reports', icon: 'lucide:bar-chart-3' },
+const allNavigation = [
+  { name: 'Dashboard', href: '/admin', icon: 'lucide:layout-dashboard', departments: [] },
+  { name: 'Properties', href: '/admin/properties', icon: 'lucide:building', departments: ['operations', 'real_estate', 'admin'] },
+  { name: 'Spaces', href: '/admin/spaces', icon: 'lucide:door-open', departments: ['operations', 'real_estate', 'admin'] },
+  { name: 'Leases', href: '/admin/leases', icon: 'lucide:file-text', departments: ['operations', 'real_estate', 'admin'] },
+  { name: 'Companies', href: '/admin/companies', icon: 'lucide:briefcase', departments: ['operations', 'sales', 'admin'] },
+  { name: 'Procurement', href: '/admin/procurement', icon: 'lucide:shopping-cart', departments: ['procurement', 'admin'] },
+  { name: 'Assets', href: '/admin/assets', icon: 'lucide:package', departments: ['operations', 'assets', 'admin'] },
+  { name: 'Billing', href: '/admin/billing', icon: 'lucide:credit-card', departments: ['finance', 'accounting', 'admin'] },
+  { name: 'Maintenance', href: '/admin/maintenance', icon: 'lucide:wrench', departments: ['maintenance', 'facilities', 'admin'] },
+  { name: 'Bookings', href: '/admin/bookings', icon: 'lucide:calendar', departments: ['operations', 'admin'] },
+  { name: 'Users', href: '/admin/users', icon: 'lucide:users', departments: [] },
+  { name: 'Reports', href: '/admin/reports', icon: 'lucide:bar-chart-3', departments: [] },
 ]
+
+const navigation = computed(() => {
+  // Super admin and admin see everything
+  if (!user.value) return allNavigation
+  if (['super_admin', 'admin'].includes(user.value.role)) {
+    return allNavigation
+  }
+
+  // Manager sees items based on their departments
+  if (user.value.role === 'manager') {
+    const userDepts = (user.value.departments || []).map((d: string) => d.toLowerCase())
+    return allNavigation.filter((item) => {
+      // Items with no department restriction are visible to all managers
+      if (!item.departments || item.departments.length === 0) return true
+      // Check if any of the user's departments match the item's allowed departments
+      return item.departments.some((dept: string) => userDepts.includes(dept))
+    })
+  }
+
+  // Staff sees everything (page-level permissions handled by middleware if needed)
+  return allNavigation
+})
 </script>
