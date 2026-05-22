@@ -79,6 +79,16 @@
                             <label class="text-sm text-muted-foreground">Role</label>
                             <p class="font-medium">{{ formatRole(user?.role) }}</p>
                         </div>
+                        <div class="md:col-span-2">
+                            <label class="text-sm text-muted-foreground">Departments</label>
+                            <div class="flex flex-wrap gap-1 mt-1">
+                                <span v-for="dept in (user?.departments || [])" :key="dept"
+                                    class="px-2 py-0.5 text-xs bg-muted rounded-full capitalize">
+                                    {{ dept.replace('_', ' ') }}
+                                </span>
+                                <span v-if="!(user?.departments || []).length" class="text-sm text-muted-foreground">None assigned</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -189,6 +199,22 @@
                         <input v-model="editForm.department" type="text"
                             class="w-full mt-1 px-4 py-2 bg-background border border-border rounded-lg" />
                     </div>
+                    <div>
+                        <label class="text-sm font-medium">Departments (for manager navigation)</label>
+                        <div class="mt-2 grid grid-cols-2 gap-2">
+                            <label v-for="dept in departmentOptions" :key="dept"
+                                class="flex items-center gap-2 px-3 py-2 border border-border rounded-lg cursor-pointer hover:bg-muted/50"
+                                :class="editForm.departments.includes(dept) ? 'bg-primary/10 border-primary' : ''">
+                                <input
+                                    type="checkbox"
+                                    :value="dept"
+                                    v-model="editForm.departments"
+                                    class="w-4 h-4 rounded border-border text-primary focus:ring-primary"
+                                />
+                                <span class="text-sm capitalize">{{ dept.replace('_', ' ') }}</span>
+                            </label>
+                        </div>
+                    </div>
                     <div class="flex justify-end gap-3 pt-4">
                         <button type="button" @click="showEditModal = false"
                             class="px-4 py-2 border border-border rounded-lg hover:bg-muted">Cancel</button>
@@ -233,8 +259,15 @@ const editForm = ref({
     last_name: '',
     phone: '',
     department: '',
+    departments: [] as string[],
 })
 const isSubmitting = ref(false)
+
+const departmentOptions = [
+    'operations', 'real_estate', 'sales', 'procurement',
+    'assets', 'finance', 'accounting', 'maintenance',
+    'facilities', 'admin'
+]
 
 // Sync edit form when user loads
 watchEffect(() => {
@@ -244,6 +277,7 @@ watchEffect(() => {
             last_name: user.value.last_name,
             phone: user.value.phone || '',
             department: user.value.department || '',
+            departments: user.value.departments || [],
         }
     }
 })

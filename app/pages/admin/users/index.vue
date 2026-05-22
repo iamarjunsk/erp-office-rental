@@ -84,7 +84,7 @@
           <tr>
             <th class="px-6 py-4 text-left text-sm font-medium">User</th>
             <th class="px-6 py-4 text-left text-sm font-medium">Role</th>
-            <th class="px-6 py-4 text-left text-sm font-medium">Department</th>
+            <th class="px-6 py-4 text-left text-sm font-medium">Departments</th>
             <th class="px-6 py-4 text-left text-sm font-medium">Status</th>
             <th class="px-6 py-4 text-left text-sm font-medium">Joined</th>
             <th class="px-6 py-4 text-right text-sm font-medium">Actions</th>
@@ -110,8 +110,14 @@
                 {{ formatRole(user.role) }}
               </span>
             </td>
-            <td class="px-6 py-4 text-muted-foreground">
-              {{ user.department || '-' }}
+            <td class="px-6 py-4">
+              <div class="flex flex-wrap gap-1">
+                <span v-for="dept in (user.departments || [])" :key="dept"
+                  class="px-2 py-0.5 text-xs bg-muted rounded-full capitalize">
+                  {{ dept.replace('_', ' ') }}
+                </span>
+                <span v-if="!(user.departments || []).length" class="text-muted-foreground">-</span>
+              </div>
             </td>
             <td class="px-6 py-4">
               <span :class="user.is_active ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'"
@@ -181,6 +187,22 @@
               class="w-full mt-1 px-4 py-2 bg-background border border-border rounded-lg" />
           </div>
           <div>
+            <label class="text-sm font-medium">Departments (for manager navigation)</label>
+            <div class="mt-2 grid grid-cols-2 gap-2">
+              <label v-for="dept in departmentOptions" :key="dept"
+                class="flex items-center gap-2 px-3 py-2 border border-border rounded-lg cursor-pointer hover:bg-muted/50"
+                :class="newUser.departments.includes(dept) ? 'bg-primary/10 border-primary' : ''">
+                <input
+                  type="checkbox"
+                  :value="dept"
+                  v-model="newUser.departments"
+                  class="w-4 h-4 rounded border-border text-primary focus:ring-primary"
+                />
+                <span class="text-sm capitalize">{{ dept.replace('_', ' ') }}</span>
+              </label>
+            </div>
+          </div>
+          <div>
             <label class="text-sm font-medium">Password *</label>
             <div class="relative mt-1">
               <input v-model="newUser.password" :type="showAddModalPassword ? 'text' : 'password'" required
@@ -227,12 +249,19 @@ const showAddModal = ref(false)
 const showAddModalPassword = ref(false)
 const isSubmitting = ref(false)
 
+const departmentOptions = [
+  'operations', 'real_estate', 'sales', 'procurement',
+  'assets', 'finance', 'accounting', 'maintenance',
+  'facilities', 'admin'
+]
+
 const newUser = ref({
   first_name: '',
   last_name: '',
   email: '',
   role: 'staff',
   department: '',
+  departments: [] as string[],
   password: '',
   password_confirm: '',
 })
@@ -273,7 +302,7 @@ const addUser = async () => {
       body: newUser.value,
     })
     showAddModal.value = false
-    newUser.value = { first_name: '', last_name: '', email: '', role: 'staff', department: '', password: '', password_confirm: '' }
+    newUser.value = { first_name: '', last_name: '', email: '', role: 'staff', department: '', departments: [], password: '', password_confirm: '' }
     await refresh()
   } catch (e: any) {
     alert(e.data?.email?.[0] || e.data?.password?.[0] || 'Failed to add user')

@@ -16,7 +16,7 @@ class UserSerializer(serializers.ModelSerializer):
         model = User
         fields = [
             'id', 'email', 'first_name', 'last_name', 'full_name',
-            'phone', 'department', 'role', 'profile_image',
+            'phone', 'department', 'departments', 'role', 'profile_image',
             'is_active', 'created_at', 'updated_at'
         ]
         read_only_fields = ['id', 'created_at', 'updated_at']
@@ -31,7 +31,7 @@ class UserCreateSerializer(serializers.ModelSerializer):
         model = User
         fields = [
             'email', 'password', 'password_confirm',
-            'first_name', 'last_name', 'phone', 'department', 'role'
+            'first_name', 'last_name', 'phone', 'department', 'departments', 'role'
         ]
     
     def validate(self, attrs):
@@ -49,7 +49,7 @@ class UserUpdateSerializer(serializers.ModelSerializer):
     
     class Meta:
         model = User
-        fields = ['first_name', 'last_name', 'phone', 'department', 'profile_image']
+        fields = ['first_name', 'last_name', 'phone', 'department', 'departments', 'profile_image']
 
 
 class ChangePasswordSerializer(serializers.Serializer):

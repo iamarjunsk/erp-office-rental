@@ -292,17 +292,26 @@ class PurchaseOrder(models.Model):
     
     def calculate_totals(self):
         """Calculate totals from items"""
-        items = self.items.all()
-        self.subtotal = sum(item.total_price for item in items)
+        # Use direct query to avoid stale prefetch cache
+        from django.db.models import Sum
+        result = PurchaseOrderItem.objects.filter(purchase_order=self).aggregate(
+            subtotal=Sum('total_price')
+        )
+        self.subtotal = result['subtotal'] or 0
         self.tax_amount = self.subtotal * (self.tax_rate / 100)
         self.total_amount = self.subtotal + self.tax_amount + self.shipping_cost - self.discount
         self.save()
     
     def update_received_status(self):
         """Update status based on received quantities"""
-        items = self.items.all()
-        total_quantity = sum(item.quantity for item in items)
-        total_received = sum(item.received_quantity for item in items)
+        # Use direct query to avoid stale prefetch cache
+        from django.db.models import Sum
+        result = PurchaseOrderItem.objects.filter(purchase_order=self).aggregate(
+            total_qty=Sum('quantity'),
+            total_received=Sum('received_quantity')
+        )
+        total_quantity = result['total_qty'] or 0
+        total_received = result['total_received'] or 0
         
         if total_received == 0:
             return

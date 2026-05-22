@@ -296,6 +296,7 @@ definePageMeta({
 const route = useRoute()
 const fromPR = computed(() => !!route.query.prId)
 const { authHeaders } = useAuth()
+const { error: showError } = useToast()
 const API_BASE = 'http://localhost:8000/api/procurement'
 
 const { data: vendorData } = await useFetch(`${API_BASE}/vendors/`, {
@@ -413,12 +414,21 @@ const submitOrder = async () => {
       return
     }
 
-    // Send the PO if created successfully
-    if (data.value?.id) {
-      await useFetch(`${API_BASE}/purchase-orders/${data.value.id}/send/`, {
+    const poId = data.value?.id
+
+    // Send the PO if created successfully (backend auto-approves for admin/manager)
+    if (poId) {
+      const { error: sendError } = await useFetch(`${API_BASE}/purchase-orders/${poId}/send/`, {
         method: 'POST',
         headers: authHeaders()
       })
+      if (sendError.value) {
+        const msg = sendError.value.data?.error || 'Could not send purchase order to vendor'
+        showError('Send Failed', msg)
+        // Redirect to detail page so user can manually approve/send
+        navigateTo(`/admin/procurement/purchase-orders/${poId}`)
+        return
+      }
     }
 
     navigateTo('/admin/procurement/purchase-orders')
