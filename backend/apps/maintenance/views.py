@@ -1,4 +1,5 @@
 import django.db.models
+from django.db.models import Count, Q
 from rest_framework import viewsets, permissions, filters
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.decorators import action
@@ -150,29 +151,25 @@ class MaintenanceRequestViewSet(viewsets.ModelViewSet):
     @action(detail=False, methods=['get'])
     def stats(self, request):
         """Get maintenance statistics"""
-        total = MaintenanceRequest.objects.count()
-        open_count = MaintenanceRequest.objects.filter(status='open').count()
-        in_progress = MaintenanceRequest.objects.filter(status='in_progress').count()
-        completed = MaintenanceRequest.objects.filter(status='completed').count()
-        
-        # Priority breakdown
-        urgent = MaintenanceRequest.objects.filter(priority='urgent', status__in=['open', 'assigned', 'in_progress']).count()
-        high = MaintenanceRequest.objects.filter(priority='high', status__in=['open', 'assigned', 'in_progress']).count()
-        
-        # Overdue count
-        overdue = MaintenanceRequest.objects.filter(
-            scheduled_date__lt=timezone.now().date(),
-            status__in=['open', 'assigned', 'in_progress']
-        ).count()
+        now_date = timezone.now().date()
+        stats_data = MaintenanceRequest.objects.aggregate(
+            total=Count('id'),
+            open_count=Count('id', filter=Q(status='open')),
+            in_progress=Count('id', filter=Q(status='in_progress')),
+            completed=Count('id', filter=Q(status='completed')),
+            urgent=Count('id', filter=Q(priority='urgent', status__in=['open', 'assigned', 'in_progress'])),
+            high=Count('id', filter=Q(priority='high', status__in=['open', 'assigned', 'in_progress'])),
+            overdue=Count('id', filter=Q(scheduled_date__lt=now_date, status__in=['open', 'assigned', 'in_progress']))
+        )
         
         return Response({
-            'total': total,
-            'open': open_count,
-            'inProgress': in_progress,
-            'completed': completed,
-            'urgent': urgent,
-            'highPriority': high,
-            'overdue': overdue
+            'total': stats_data['total'] or 0,
+            'open': stats_data['open_count'] or 0,
+            'inProgress': stats_data['in_progress'] or 0,
+            'completed': stats_data['completed'] or 0,
+            'urgent': stats_data['urgent'] or 0,
+            'highPriority': stats_data['high'] or 0,
+            'overdue': stats_data['overdue'] or 0
         })
 
 

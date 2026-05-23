@@ -32,12 +32,20 @@ class VendorViewSet(viewsets.ModelViewSet):
         """Get vendor statistics"""
         queryset = self.get_queryset()
         
+        aggs = queryset.aggregate(
+            total_count=Count('id'),
+            active_count=Count('id', filter=Q(status='active')),
+            inactive_count=Count('id', filter=Q(status='inactive')),
+            suppliers_count=Count('id', filter=Q(vendor_type='supplier')),
+            service_providers_count=Count('id', filter=Q(vendor_type='service_provider'))
+        )
+
         stats = {
-            'total': queryset.count(),
-            'active': queryset.filter(status='active').count(),
-            'inactive': queryset.filter(status='inactive').count(),
-            'suppliers': queryset.filter(vendor_type='supplier').count(),
-            'serviceProviders': queryset.filter(vendor_type='service_provider').count(),
+            'total': aggs['total_count'] or 0,
+            'active': aggs['active_count'] or 0,
+            'inactive': aggs['inactive_count'] or 0,
+            'suppliers': aggs['suppliers_count'] or 0,
+            'serviceProviders': aggs['service_providers_count'] or 0,
         }
         
         return Response(stats)
@@ -93,14 +101,24 @@ class PurchaseRequisitionViewSet(viewsets.ModelViewSet):
         """Get requisition statistics"""
         queryset = self.get_queryset()
         
+        aggs = queryset.aggregate(
+            total_count=Count('id'),
+            draft_count=Count('id', filter=Q(status='draft')),
+            pending_approval_count=Count('id', filter=Q(status='pending_approval')),
+            approved_count=Count('id', filter=Q(status='approved')),
+            rejected_count=Count('id', filter=Q(status='rejected')),
+            converted_to_po_count=Count('id', filter=Q(status='converted_to_po')),
+            total_value=Sum('total_estimated_amount')
+        )
+
         stats = {
-            'total': queryset.count(),
-            'draft': queryset.filter(status='draft').count(),
-            'pending_approval': queryset.filter(status='pending_approval').count(),
-            'approved': queryset.filter(status='approved').count(),
-            'rejected': queryset.filter(status='rejected').count(),
-            'converted_to_po': queryset.filter(status='converted_to_po').count(),
-            'totalValue': queryset.aggregate(total=Sum('total_estimated_amount'))['total'] or 0,
+            'total': aggs['total_count'] or 0,
+            'draft': aggs['draft_count'] or 0,
+            'pending_approval': aggs['pending_approval_count'] or 0,
+            'approved': aggs['approved_count'] or 0,
+            'rejected': aggs['rejected_count'] or 0,
+            'converted_to_po': aggs['converted_to_po_count'] or 0,
+            'totalValue': aggs['total_value'] or 0,
         }
         
         return Response(stats)
@@ -259,14 +277,24 @@ class PurchaseOrderViewSet(viewsets.ModelViewSet):
         """Get PO statistics"""
         queryset = self.get_queryset()
         
+        aggs = queryset.aggregate(
+            total_count=Count('id'),
+            draft_count=Count('id', filter=Q(status='draft')),
+            sent_count=Count('id', filter=Q(status='sent')),
+            acknowledged_count=Count('id', filter=Q(status='acknowledged')),
+            partially_received_count=Count('id', filter=Q(status='partially_received')),
+            received_count=Count('id', filter=Q(status='received')),
+            total_value=Sum('total_amount')
+        )
+
         stats = {
-            'total': queryset.count(),
-            'draft': queryset.filter(status='draft').count(),
-            'sent': queryset.filter(status='sent').count(),
-            'acknowledged': queryset.filter(status='acknowledged').count(),
-            'partially_received': queryset.filter(status='partially_received').count(),
-            'received': queryset.filter(status='received').count(),
-            'totalValue': queryset.aggregate(total=Sum('total_amount'))['total'] or 0,
+            'total': aggs['total_count'] or 0,
+            'draft': aggs['draft_count'] or 0,
+            'sent': aggs['sent_count'] or 0,
+            'acknowledged': aggs['acknowledged_count'] or 0,
+            'partially_received': aggs['partially_received_count'] or 0,
+            'received': aggs['received_count'] or 0,
+            'totalValue': aggs['total_value'] or 0,
         }
         
         return Response(stats)
