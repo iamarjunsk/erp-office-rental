@@ -1,0 +1,1 @@
+## 2024-05-24 - Add missing accessible form labels | Learning: Form inputs in auth pages were missing standard 'for' attributes linking them to their corresponding labels, impairing screen reader compatibility. | Action: Add standard ID attributes to form inputs and map the corresponding `<label for="...">` for improved a11y.
