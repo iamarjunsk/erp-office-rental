@@ -32,12 +32,21 @@ class VendorViewSet(viewsets.ModelViewSet):
         """Get vendor statistics"""
         queryset = self.get_queryset()
         
+        # ⚡ Bolt: optimized multiple .count() queries into a single aggregate query
+        stats_agg = queryset.aggregate(
+            total=Count('id'),
+            active=Count('id', filter=Q(status='active')),
+            inactive=Count('id', filter=Q(status='inactive')),
+            suppliers=Count('id', filter=Q(vendor_type='supplier')),
+            serviceProviders=Count('id', filter=Q(vendor_type='service_provider')),
+        )
+
         stats = {
-            'total': queryset.count(),
-            'active': queryset.filter(status='active').count(),
-            'inactive': queryset.filter(status='inactive').count(),
-            'suppliers': queryset.filter(vendor_type='supplier').count(),
-            'serviceProviders': queryset.filter(vendor_type='service_provider').count(),
+            'total': stats_agg['total'],
+            'active': stats_agg['active'],
+            'inactive': stats_agg['inactive'],
+            'suppliers': stats_agg['suppliers'],
+            'serviceProviders': stats_agg['serviceProviders'],
         }
         
         return Response(stats)
@@ -93,14 +102,25 @@ class PurchaseRequisitionViewSet(viewsets.ModelViewSet):
         """Get requisition statistics"""
         queryset = self.get_queryset()
         
+        # ⚡ Bolt: optimized multiple .count() queries into a single aggregate query
+        stats_agg = queryset.aggregate(
+            total=Count('id'),
+            draft=Count('id', filter=Q(status='draft')),
+            pending_approval=Count('id', filter=Q(status='pending_approval')),
+            approved=Count('id', filter=Q(status='approved')),
+            rejected=Count('id', filter=Q(status='rejected')),
+            converted_to_po=Count('id', filter=Q(status='converted_to_po')),
+            totalValue=Sum('total_estimated_amount'),
+        )
+
         stats = {
-            'total': queryset.count(),
-            'draft': queryset.filter(status='draft').count(),
-            'pending_approval': queryset.filter(status='pending_approval').count(),
-            'approved': queryset.filter(status='approved').count(),
-            'rejected': queryset.filter(status='rejected').count(),
-            'converted_to_po': queryset.filter(status='converted_to_po').count(),
-            'totalValue': queryset.aggregate(total=Sum('total_estimated_amount'))['total'] or 0,
+            'total': stats_agg['total'],
+            'draft': stats_agg['draft'],
+            'pending_approval': stats_agg['pending_approval'],
+            'approved': stats_agg['approved'],
+            'rejected': stats_agg['rejected'],
+            'converted_to_po': stats_agg['converted_to_po'],
+            'totalValue': stats_agg['totalValue'] or 0,
         }
         
         return Response(stats)
@@ -259,14 +279,25 @@ class PurchaseOrderViewSet(viewsets.ModelViewSet):
         """Get PO statistics"""
         queryset = self.get_queryset()
         
+        # ⚡ Bolt: optimized multiple .count() queries into a single aggregate query
+        stats_agg = queryset.aggregate(
+            total=Count('id'),
+            draft=Count('id', filter=Q(status='draft')),
+            sent=Count('id', filter=Q(status='sent')),
+            acknowledged=Count('id', filter=Q(status='acknowledged')),
+            partially_received=Count('id', filter=Q(status='partially_received')),
+            received=Count('id', filter=Q(status='received')),
+            totalValue=Sum('total_amount'),
+        )
+
         stats = {
-            'total': queryset.count(),
-            'draft': queryset.filter(status='draft').count(),
-            'sent': queryset.filter(status='sent').count(),
-            'acknowledged': queryset.filter(status='acknowledged').count(),
-            'partially_received': queryset.filter(status='partially_received').count(),
-            'received': queryset.filter(status='received').count(),
-            'totalValue': queryset.aggregate(total=Sum('total_amount'))['total'] or 0,
+            'total': stats_agg['total'],
+            'draft': stats_agg['draft'],
+            'sent': stats_agg['sent'],
+            'acknowledged': stats_agg['acknowledged'],
+            'partially_received': stats_agg['partially_received'],
+            'received': stats_agg['received'],
+            'totalValue': stats_agg['totalValue'] or 0,
         }
         
         return Response(stats)

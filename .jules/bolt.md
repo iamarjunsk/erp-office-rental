@@ -1,0 +1,3 @@
+## 2024-05-25 - [Optimize DRF Stats Endpoints]
+**Learning:** When creating statistics endpoints in DRF that return counts of various statuses or properties on the same model, making multiple `.count()` calls (e.g., `queryset.filter(status='draft').count()`) executes a separate SQL query for each call, causing an N+1 query problem that scales poorly with the number of stats needed.
+**Action:** Use a single `.aggregate()` call combining multiple `Count` objects with `filter=Q(...)` to compute all required statistics in a single database round-trip (e.g., `queryset.aggregate(draft=Count('id', filter=Q(status='draft')))`).
