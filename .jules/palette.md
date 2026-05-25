@@ -1,0 +1,1 @@
+## 2024-05-25 - [Accessibility] Added aria-label to password toggle | Learning: Icon-only buttons without an aria-label are not accessible to screen readers, leaving users frustrated. | Action: Ensure all icon-only buttons have an `aria-label` and `title`.
