@@ -1,0 +1,3 @@
+## 2024-05-18 - Optimize DashboardStatsView queries using `.aggregate()` with conditional `Count()` and `Sum()`
+**Learning:** In Django views where multiple related statistics or counts are needed on the same model, making separate `.count()` or `.aggregate()` queries (like `Space.objects.count()` and `Space.objects.filter(status='active').count()`) results in multiple database round trips which slows down API response times.
+**Action:** Use a single `.aggregate()` call with multiple conditional `Count()` or `Sum()` operations combined with Django's `Q` object to gather all the necessary stats in a single database query.
