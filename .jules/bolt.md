@@ -1,0 +1,3 @@
+## 2024-05-26 - Prefetch Nested DRF Relations
+**Learning:** When a Django Rest Framework ViewSet uses a serializer that includes nested serializers with `read_only=True` (like `performed_by_details = UserBriefSerializer(source='performed_by', read_only=True)` inside `AssetMaintenanceSerializer`), simply adding the parent model to `prefetch_related` (e.g., `prefetch_related('maintenance_history')`) is not enough. The serialization of the nested objects will still trigger N+1 queries.
+**Action:** Use `django.db.models.Prefetch` with a custom `queryset` containing `select_related` to fetch the nested relationships efficiently: `Prefetch('maintenance_history', queryset=AssetMaintenance.objects.select_related('performed_by'))`.
