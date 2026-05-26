@@ -1,3 +1,4 @@
+from django.db.models import Prefetch
 from rest_framework import viewsets, permissions, filters
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.decorators import action
@@ -23,9 +24,13 @@ class AssetCategoryViewSet(viewsets.ModelViewSet):
 
 class AssetViewSet(viewsets.ModelViewSet):
     """API endpoint for assets"""
+    # ⚡ Bolt: added nested select_related inside prefetch_related to prevent N+1 queries when fetching maintenance and assignment history
     queryset = Asset.objects.all().select_related(
         'category', 'property', 'space', 'assigned_to'
-    ).prefetch_related('maintenance_history', 'assignment_history').order_by('-created_at')
+    ).prefetch_related(
+        Prefetch('maintenance_history', queryset=AssetMaintenance.objects.select_related('performed_by')),
+        Prefetch('assignment_history', queryset=AssetAssignmentHistory.objects.select_related('assigned_to', 'assigned_by'))
+    ).order_by('-created_at')
     serializer_class = AssetSerializer
     permission_classes = [permissions.IsAuthenticated]
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
