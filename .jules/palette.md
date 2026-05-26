@@ -1,0 +1,1 @@
+## 2024-05-26 - Missing aria-labels on icon-only buttons | Learning: Screen readers cannot announce the purpose of icon-only buttons without explicit labels. | Action: Add aria-label attributes to icon-only buttons across layouts and auth pages to improve accessibility.
