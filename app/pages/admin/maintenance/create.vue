@@ -174,6 +174,7 @@ definePageMeta({
 })
 
 const { authHeaders } = useAuth()
+const { success, error: showError } = useToast()
 const API_BASE = 'http://localhost:8000/api'
 
 const creating = ref(false)
@@ -223,15 +224,16 @@ const createRequest = async () => {
       body: form.value
     })
     
+    success('Maintenance request created successfully')
     navigateTo('/admin/maintenance')
   } catch (e: any) {
     if (e.data) {
       const errors = Object.entries(e.data)
         .map(([key, msgs]) => `${key}: ${Array.isArray(msgs) ? msgs.join(', ') : msgs}`)
         .join('\n')
-      alert(`Failed to create request:\n${errors}`)
+      showError('Failed to create request', errors)
     } else {
-      alert('Failed to create maintenance request')
+      showError('Error', 'Failed to create maintenance request')
     }
   } finally {
     creating.value = false
