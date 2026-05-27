@@ -1,0 +1,1 @@
+## 2025-05-27 - Replace native alerts with toast notifications | Learning: Native alerts provide a jarring user experience and break app immersion. | Action: Use shadcn-vue `useToast` to provide elegant, non-blocking feedback for success and error states.
