@@ -1,0 +1,1 @@
+## 2024-10-24 - Add missing aria-labels to password visibility toggles | Learning: Users relying on screen readers miss the context of icon-only password visibility buttons. | Action: Added explicit `aria-label`s to toggle buttons.
