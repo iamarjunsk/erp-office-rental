@@ -1,0 +1,1 @@
+## 2024-05-30 - Login form accessibility improvements | Learning: Input fields on the login form lack associated labels and the password toggle button lacks an aria-label, hurting accessibility for screen readers. | Action: Add `id` to inputs, matching `for` to labels, and an `aria-label` to the password visibility toggle button to improve accessibility and UX.
