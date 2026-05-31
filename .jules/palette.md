@@ -1,0 +1,1 @@
+## 2024-05-31 - Missing explicit form labels | Learning: Auth forms lacked `for` and `id` connections, making them inaccessible to screen readers. | Action: Added explicit `id` and `for` associations to all login and registration inputs to ensure proper accessibility.
