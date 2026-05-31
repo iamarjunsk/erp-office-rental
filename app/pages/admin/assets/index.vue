@@ -266,7 +266,28 @@ const { data, refresh } = await useFetch(() => {
   return `${API_BASE}/assets/?${params.toString()}`
 }, {
   headers: authHeaders(),
-  watch: [statusFilter, categoryFilter, conditionFilter]
+  watch: [statusFilter, categoryFilter, conditionFilter],
+  // ⚡ Bolt Performance Optimization:
+  // Strip unused fields (like maintenance_history) from the list view
+  // to significantly reduce the __NUXT_DATA__ client hydration payload size.
+  transform: (data: any) => {
+    const items = data.results || data
+    return items.map((item: any) => ({
+      id: item.id,
+      name: item.name,
+      asset_code: item.asset_code,
+      status: item.status,
+      purchase_price: item.purchase_price,
+      purchase_date: item.purchase_date,
+      category_details: item.category_details ? { name: item.category_details.name } : null,
+      property_details: item.property_details ? { name: item.property_details.name } : null,
+      space_details: item.space_details ? { code: item.space_details.code } : null,
+      assigned_to_details: item.assigned_to_details ? {
+        first_name: item.assigned_to_details.first_name,
+        last_name: item.assigned_to_details.last_name
+      } : null
+    }))
+  }
 })
 
 const assets = computed(() => data.value || [])
