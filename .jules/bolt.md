@@ -1,0 +1,3 @@
+## 2024-05-18 - [Fix N+1 query]
+**Learning:** Found an N+1 query issue for the users details on nested serializations (`AssetMaintenanceSerializer`, `AssetAssignmentHistorySerializer`) inside `AssetViewSet`. A simple `prefetch_related('maintenance_history', 'assignment_history')` doesn't load the associated `User` object, resulting in multiple extra queries. Using `prefetch_related('maintenance_history__performed_by', ...)` resolves the nested N+1 properly.
+**Action:** Use `__` syntax in `prefetch_related()` when nested serializers are accessing properties of a model that has an external Foreign Key relation, to eagerly fetch all depth levels.
