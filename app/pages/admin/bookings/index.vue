@@ -151,6 +151,8 @@
 <script setup lang="ts">
 import { startOfMonth, endOfMonth, startOfWeek, endOfWeek, eachDayOfInterval, format, addMonths, isSameMonth, parseISO } from 'date-fns'
 
+const { toast } = useToast()
+
 definePageMeta({
   layout: 'admin',
   middleware: ['auth'],
@@ -254,8 +256,9 @@ const createBooking = async () => {
     showAddModal.value = false
     newBooking.value = { title: '', space: '', company: '', start_time: '', end_time: '', description: '' }
     await refreshBookings()
+    toast({ title: 'Booking created successfully' })
   } catch (e: any) {
-    alert(e.data?.detail || 'Failed to create booking')
+    toast({ title: 'Failed to create booking', description: e.data?.detail || '', variant: 'destructive' })
   } finally {
     isSubmitting.value = false
   }
@@ -271,8 +274,9 @@ const deleteBooking = async (id: number) => {
       headers: authHeaders()
     })
     await refreshBookings()
+    toast({ title: 'Booking deleted successfully' })
   } catch (e: any) {
-    alert('Failed to delete booking: ' + (e.message || 'Unknown error'))
+    toast({ title: 'Failed to delete booking', description: e.message || 'Unknown error', variant: 'destructive' })
   }
 }
 </script>

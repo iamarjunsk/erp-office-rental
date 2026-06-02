@@ -1,0 +1,1 @@
+## 2024-06-03 - Replace alert() with Toast | Learning: Using native alert() interrupts flow and lacks styling. | Action: Replaced native alert() calls across admin pages with useToast() composable methods (error/success). Added missing useToast imports where necessary.
