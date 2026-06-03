@@ -7,10 +7,12 @@
       </div>
       <button
         @click="exportReports"
-        class="flex items-center gap-2 px-4 py-2 border border-border rounded-lg hover:bg-muted"
+        :disabled="exporting"
+        class="flex items-center gap-2 px-4 py-2 border border-border rounded-lg hover:bg-muted disabled:opacity-50"
       >
-        <Icon name="lucide:download" class="w-4 h-4" />
-        Export All
+        <Icon v-if="exporting" name="lucide:loader-2" class="w-4 h-4 animate-spin" />
+        <Icon v-else name="lucide:download" class="w-4 h-4" />
+        {{ exporting ? 'Exporting...' : 'Export All' }}
       </button>
     </div>
 
@@ -139,7 +141,10 @@ definePageMeta({
 })
 
 const { authHeaders } = useAuth()
+const { success, error: showError } = useToast()
 const API_BASE = 'http://localhost:8000/api/reports'
+
+const exporting = ref(false)
 
 const { data } = await useFetch(`${API_BASE}/dashboard/`, {
   headers: authHeaders(),
@@ -170,6 +175,7 @@ const formatCurrency = (value: number) => {
 }
 
 const exportReports = async () => {
+  exporting.value = true
   try {
     const response = await $fetch(`${API_BASE}/export/`, {
       headers: authHeaders(),
@@ -187,8 +193,11 @@ const exportReports = async () => {
     // Cleanup
     document.body.removeChild(link)
     window.URL.revokeObjectURL(url)
+    success('Report exported successfully')
   } catch (e: any) {
-    alert('Failed to export report: ' + (e.message || 'Unknown error'))
+    showError('Failed to export report', e.message || 'Unknown error')
+  } finally {
+    exporting.value = false
   }
 }
 </script>

@@ -1,0 +1,1 @@
+## 2024-06-03 - Replaced native alert with toast in report export | Learning: Users experienced jarring native alerts on failure and no feedback during long exports | Action: Added loading state and replaced alert with shadcn toast for better UX.
