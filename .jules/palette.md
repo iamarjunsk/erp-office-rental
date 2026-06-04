@@ -1,0 +1,1 @@
+## 2026-06-04 - Replace native alerts in maintenance create page | Learning: Native alerts block the main thread and break UI consistency. | Action: Replaced with shadcn toast notifications to maintain consistent UI feedback.
