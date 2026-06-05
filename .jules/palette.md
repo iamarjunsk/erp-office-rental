@@ -1,0 +1,1 @@
+## 2024-06-05 - Missing ARIA Labels on Icon Buttons | Learning: Icon-only buttons (like the notification bell and password toggle) lack aria-label attributes, making them inaccessible to screen readers. | Action: Ensure all icon-only buttons include descriptive aria-labels by default for better accessibility.
