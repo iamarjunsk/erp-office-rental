@@ -67,8 +67,8 @@
                     </div>
 
                     <!-- Error Message -->
-                    <div v-if="error"
-                        class="p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-500 text-sm">
+                    <div v-if="error" role="alert"
+                        class="p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-destructive text-sm">
                         {{ error }}
                     </div>
 
