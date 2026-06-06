@@ -1,0 +1,1 @@
+## 2024-06-06 - Standardize Error Messages & Accessibility | Learning: Hardcoded red colors break dark mode consistency and form errors lack semantic alert roles. | Action: Replaced bg-red-500/10 with bg-destructive/10 and added role="alert" to error blocks; added aria-label to icon-only buttons.
