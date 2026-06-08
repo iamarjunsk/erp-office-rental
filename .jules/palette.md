@@ -1,0 +1,1 @@
+## 2024-06-08 - Auth Pages Accessibility and Theming | Learning: Hardcoded colors like bg-red-500 break theme consistency and lack of aria-labels on icon buttons hurts accessibility. | Action: Use Tailwind CSS variables (destructive) for error messages and add aria-labels to all icon-only buttons.
