@@ -1,0 +1,3 @@
+## 2024-05-22 - Optimize stats views with Django Query Aggregations
+**Learning:** Using multiple `.count()` queries on the same queryset in Django REST Framework views (e.g., to gather statistics) triggers an N+1 query problem by executing a separate query for each `.count()` operation. This issue can also impact endpoints that calculate aggregates alongside `.count()`.
+**Action:** When a view needs to execute multiple `.count()` or `.aggregate()` operations on the same model, combine them into a single `.aggregate()` database query using `Count` and `Q` objects (e.g., `Count('id', filter=Q(status='active'))`) to reduce database hits and prevent unnecessary multiple queries.
