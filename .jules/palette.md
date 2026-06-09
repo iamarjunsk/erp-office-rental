@@ -1,0 +1,1 @@
+## 2026-06-09 - Missing ARIA Labels on Icon Buttons | Learning: Users relying on screen readers are missing context for icon-only buttons like the password visibility toggle in the login form. | Action: Add aria-label attributes to icon-only buttons to improve accessibility.
