@@ -1,0 +1,1 @@
+## 2024-06-09 - Django Model.objects.count() Multiple Queries **Learning:** Running multiple `.count()` queries on the same model with different filters causes multiple individual database queries (e.g. 7 queries for different statuses). **Action:** Combine multiple counts into a single `.aggregate()` query using `Count` and `Q` objects to reduce to 1 database query.
