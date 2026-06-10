@@ -48,7 +48,7 @@
       <header class="h-16 border-b border-border bg-background flex items-center justify-between px-8 sticky top-0 z-10">
         <h1 class="text-xl font-bold text-slate-800 capitalize">{{ $route.path.split('/').pop()?.replace('-', ' ') || 'Dashboard' }}</h1>
         <div class="flex items-center gap-4">
-          <button class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors relative">
+          <button aria-label="Notifications" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors relative">
             <Icon name="lucide:bell" class="w-5 h-5" />
             <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
           </button>

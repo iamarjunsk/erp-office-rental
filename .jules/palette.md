@@ -1,0 +1,1 @@
+## 2024-06-10 - Missing Notifications Aria Label | Learning: Notifications bell icon button in admin layout lacks an aria-label, which breaks accessibility for screen readers on a globally present action | Action: Add `aria-label="Notifications"` to the button.
