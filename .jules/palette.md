@@ -1,0 +1,1 @@
+## 2024-05-18 - Replace native alerts with toast | Learning: Replaced all generic alert() calls with shadcn-vue useToast for better UI feedback and consistency. | Action: Use useToast instead of native alerts.
