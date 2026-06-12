@@ -195,8 +195,18 @@ const newSpace = ref({
 })
 
 // Fetch properties for dropdown
+// ⚡ Bolt: Optimized `useFetch` to reduce __NUXT_DATA__ hydration payload size.
+// Only extracting `id`, `name`, and `code` required for the select dropdown
+// instead of the entire property model representation.
+// Expected Impact: Reduces hydration payload size for list endpoints.
 const { data: properties } = await useFetch(() => `${PROPERTIES_API}/`, {
-  headers: authHeaders()
+  headers: authHeaders(),
+  transform: (data: any) => {
+    // If the API returns a paginated object, extract results, otherwise use the array
+    // We maintain the array structure for the template v-for
+    const results = data?.results || data || []
+    return Array.isArray(results) ? results.map((p: any) => ({ id: p.id, name: p.name, code: p.code })) : []
+  }
 })
 
 const createSpace = async () => {
