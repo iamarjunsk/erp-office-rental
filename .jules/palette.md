@@ -1,0 +1,1 @@
+## 2024-06-12 - Missing accessibility attributes on login form | Learning: Form inputs lack semantic association and the password toggle button misses an aria-label, which impairs screen reader usability. | Action: Add `for`/`id` attributes to inputs and `aria-label` to the toggle button.
