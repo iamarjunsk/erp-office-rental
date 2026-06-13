@@ -1,0 +1,1 @@
+## 2024-06-13 - Auth Form Accessibility | Learning: Auth form inputs lacked explicitly associated `id` and `for` attributes, hampering screen reader functionality and reducing hit area for focus. | Action: Added explicit `id` attributes to all inputs and linked them with `for` on labels, and updated aria-labels for password visibility toggles.
