@@ -1,0 +1,1 @@
+## 2026-06-14 - Missing ARIA Labels on Login Page Buttons | Learning: Icon-only buttons for toggling password visibility on the login page lack `aria-label` attributes, making them inaccessible to screen readers. | Action: Add `aria-label="Toggle password visibility"` to the password visibility toggle button in app/pages/login.vue to improve accessibility.
