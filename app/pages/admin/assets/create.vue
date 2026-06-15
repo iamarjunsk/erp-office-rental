@@ -289,15 +289,30 @@ const form = ref({
 
 // Fetch categories, properties, and spaces
 const { data: categories } = await useFetch(`${API_BASE}/assets/categories/`, {
-  headers: authHeaders()
+  headers: authHeaders(),
+  transform: (data) => {
+    if (!data) return []
+    const items = Array.isArray(data) ? data : (data.results || [])
+    return items.map((item: any) => ({ id: item.id, name: item.name }))
+  }
 })
 
 const { data: properties } = await useFetch(`${API_BASE}/properties/`, {
-  headers: authHeaders()
+  headers: authHeaders(),
+  transform: (data) => {
+    if (!data) return []
+    const items = Array.isArray(data) ? data : (data.results || [])
+    return items.map((item: any) => ({ id: item.id, name: item.name }))
+  }
 })
 
 const { data: spaces } = await useFetch(`${API_BASE}/spaces/`, {
-  headers: authHeaders()
+  headers: authHeaders(),
+  transform: (data) => {
+    if (!data) return []
+    const items = Array.isArray(data) ? data : (data.results || [])
+    return items.map((item: any) => ({ id: item.id, name: item.name, property: item.property, property_details: item.property_details }))
+  }
 })
 
 // Filter spaces by selected property

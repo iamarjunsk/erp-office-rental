@@ -253,7 +253,12 @@ const stats = computed(() => statsData.value || {
 
 // Fetch categories
 const { data: categories } = await useFetch(`${API_BASE}/categories/`, {
-  headers: authHeaders()
+  headers: authHeaders(),
+  transform: (categories) => {
+    if (!categories) return []
+    const items = Array.isArray(categories) ? categories : (categories.results || [])
+    return items.map((c: any) => ({ id: c.id, name: c.name }))
+  }
 })
 
 // Fetch assets
