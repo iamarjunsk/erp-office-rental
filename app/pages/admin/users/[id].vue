@@ -218,9 +218,11 @@
                     <div class="flex justify-end gap-3 pt-4">
                         <button type="button" @click="showEditModal = false"
                             class="px-4 py-2 border border-border rounded-lg hover:bg-muted">Cancel</button>
-                        <button type="submit"
-                            class="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90">Save
-                            Changes</button>
+                        <button type="submit" :disabled="isSubmitting"
+                            class="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                            <Icon v-if="isSubmitting" name="lucide:loader-2" class="w-5 h-5 animate-spin" />
+                            <span>{{ isSubmitting ? 'Saving...' : 'Save Changes' }}</span>
+                        </button>
                     </div>
                 </form>
             </div>
@@ -238,6 +240,7 @@ definePageMeta({
 
 const route = useRoute()
 const { authHeaders } = useAuth()
+const { toast } = useToast()
 
 // Fetch user from Django API
 const { data: userData, pending: loading, refresh } = await useFetch<any>(`${API_BASE}/${route.params.id}/`, {
@@ -305,8 +308,9 @@ const saveUser = async () => {
         })
         showEditModal.value = false
         await refresh()
+        toast({ title: 'User updated successfully' })
     } catch (e: any) {
-        alert(e.data?.detail || 'Failed to update user')
+        toast({ title: e.data?.detail || 'Failed to update user', variant: 'destructive' })
     } finally {
         isSubmitting.value = false
     }
@@ -320,8 +324,9 @@ const deactivateUser = async () => {
             body: { is_active: false },
         })
         await refresh()
+        toast({ title: 'User deactivated successfully' })
     } catch (e: any) {
-        alert(e.data?.detail || 'Failed to deactivate user')
+        toast({ title: e.data?.detail || 'Failed to deactivate user', variant: 'destructive' })
     }
 }
 
@@ -333,8 +338,9 @@ const activateUser = async () => {
             body: { is_active: true },
         })
         await refresh()
+        toast({ title: 'User activated successfully' })
     } catch (e: any) {
-        alert(e.data?.detail || 'Failed to activate user')
+        toast({ title: e.data?.detail || 'Failed to activate user', variant: 'destructive' })
     }
 }
 </script>

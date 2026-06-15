@@ -1,0 +1,1 @@
+## 2026-06-15 - Missing Loading State on Edit User Modal | Learning: The Edit User modal submit button lacks a loading spinner or disabled state, and native alert() is used for errors. | Action: Add isSubmitting disabled state and spinner to the Save Changes button, and replace alert() with the useToast composable for better UX.
