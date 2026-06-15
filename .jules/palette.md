@@ -1,0 +1,1 @@
+## 2024-05-19 - Add aria-label to password visibility toggle | Learning: Icon-only buttons without aria-label harm screen reader accessibility. | Action: Added aria-label to the password visibility toggle button on the login page to improve accessibility for screen readers.
