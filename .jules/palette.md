@@ -1,0 +1,1 @@
+## 2024-05-21 - Replaced icon-only buttons with Tooltips | Learning: Icon-only buttons lack clear context for users and screen readers. | Action: Replaced native title attributes with shadcn-vue Tooltip components and added aria-labels for accessibility.
