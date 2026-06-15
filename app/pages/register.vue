@@ -45,8 +45,8 @@
                             <input v-model="form.password" :type="showPassword ? 'text' : 'password'" placeholder="••••••••"
                                 class="w-full pl-4 pr-12 py-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                 required />
-                            <button type="button" @click="showPassword = !showPassword" aria-label="Toggle password visibility"
-                                class="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                            <button type="button" @click="showPassword = !showPassword" aria-label="Toggle password visibility" title="Toggle password visibility"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-md">
                                 <Icon :name="showPassword ? 'lucide:eye-off' : 'lucide:eye'" class="w-5 h-5" />
                             </button>
                         </div>
@@ -59,8 +59,8 @@
                             <input v-model="form.password_confirm" :type="showPasswordConfirm ? 'text' : 'password'" placeholder="••••••••"
                                 class="w-full pl-4 pr-12 py-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                 required />
-                            <button type="button" @click="showPasswordConfirm = !showPasswordConfirm" aria-label="Toggle password visibility"
-                                class="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                            <button type="button" @click="showPasswordConfirm = !showPasswordConfirm" aria-label="Toggle password visibility" title="Toggle password visibility"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-md">
                                 <Icon :name="showPasswordConfirm ? 'lucide:eye-off' : 'lucide:eye'" class="w-5 h-5" />
                             </button>
                         </div>
