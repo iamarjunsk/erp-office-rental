@@ -1,0 +1,1 @@
+## 2026-06-16 - Login & Register Form Accessibility | Learning: Icon-only buttons for toggling password visibility and inputs lack 'aria-label', ID and matching 'for' in labels | Action: Add standard 'aria-label' attributes to buttons and match ID and 'for' on inputs/labels
