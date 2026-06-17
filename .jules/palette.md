@@ -1,0 +1,1 @@
+## 2024-06-17 - Improve Login Accessibility | Learning: Missing aria-labels and for/id associations on login form inputs. | Action: Add for="email"/id="email" and for="password"/id="password" to login form, and aria-label="Toggle password visibility" to the toggle button.
