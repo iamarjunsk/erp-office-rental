@@ -184,6 +184,7 @@
                 <NuxtLink 
                   :to="`/admin/assets/${asset.id}`"
                   class="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-all duration-200 hover:scale-110 group"
+                  aria-label="View Details"
                   title="View Details"
                 >
                   <Icon name="lucide:eye" class="w-4 h-4 transition-transform group-hover:scale-110" />
@@ -191,6 +192,7 @@
                 <NuxtLink 
                   :to="`/admin/assets/${asset.id}/edit`"
                   class="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-all duration-200 hover:scale-110 group"
+                  aria-label="Edit"
                   title="Edit"
                 >
                   <Icon name="lucide:pencil" class="w-4 h-4 transition-transform group-hover:rotate-12" />
