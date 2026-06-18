@@ -1,0 +1,3 @@
+## 2026-06-18 - Combine multiple counts/aggregates into one query
+**Learning:** In Django, when fetching multiple aggregated stats (like count, sum) with different filters on the same model, making separate queries (e.g., `Model.objects.count()`, `Model.objects.filter(condition).count()`) results in multiple database round-trips. This was observed in `DashboardStatsView` executing 12 queries.
+**Action:** Use a single `.aggregate()` query with `Count` or `Sum` containing a `filter=Q(...)` argument to combine multiple related aggregations into a single database query, halving the queries (12 -> 6).
