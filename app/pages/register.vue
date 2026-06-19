@@ -74,7 +74,7 @@
 
                     <!-- Submit Button -->
                     <button type="submit" :disabled="isLoading"
-                        class="w-full py-3 bg-primary text-primary-foreground font-medium rounded-xl hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
+                        class="w-full py-3 bg-primary text-primary-foreground font-medium rounded-xl hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
                         <Icon v-if="isLoading" name="lucide:loader-2" class="w-5 h-5 animate-spin" />
                         <span>{{ isLoading ? 'Creating account...' : 'Create Account' }}</span>
                     </button>

@@ -1,0 +1,1 @@
+## 2025-05-18 - Auth loading/password UX missing features | Learning: The login and register pages have static password fields missing aria-labels for some buttons and missing the disabled state while auth is checking. | Action: Improve password visibility toggles with proper aria-labels and use Shadcn-style components/Tailwind states.
