@@ -1,0 +1,1 @@
+## 2026-06-21 - Login Accessibility | Learning: Users relying on screen readers miss context because login inputs lack associated labels and the password toggle lacks an aria-label. | Action: Add 'for' and 'id' attributes to link labels and inputs, and an 'aria-label' to the password toggle button.
