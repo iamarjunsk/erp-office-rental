@@ -1,0 +1,1 @@
+## 2026-06-22 - Add aria-labels to icon-only buttons | Learning: Generic icon-only buttons need aria-labels for proper accessibility, improving screen reader support without changing visual layout. | Action: Add descriptive aria-label attributes to bell, logout, and password toggle buttons.
