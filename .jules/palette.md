@@ -1,0 +1,1 @@
+## 2024-03-24 - Accessibility on Icon Buttons | Learning: Many icon-only buttons across the admin tables lack 'aria-label', which breaks accessibility and fails our UX guidelines. | Action: Add 'aria-label' or tooltips to icon-only buttons. We will start with a micro-UX fix on a few tables or a single button fix to remain within the "Micro-Changes Only" constraint.
