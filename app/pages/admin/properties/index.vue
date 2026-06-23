@@ -86,12 +86,14 @@
                   <button 
                     @click="viewProperty(property)"
                     class="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted"
+                    aria-label="View property details"
                   >
                     <Icon name="lucide:eye" class="w-4 h-4" />
                   </button>
                   <button 
                     @click="editProperty(property)"
                     class="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted"
+                    aria-label="Edit property details"
                   >
                     <Icon name="lucide:pencil" class="w-4 h-4" />
                   </button>
