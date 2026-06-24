@@ -1,0 +1,1 @@
+## 2024-06-25 - [Accessibility & Feedback] | Learning: [Login and App Layout lack proper accessibility labels on icon buttons and toast/loading feedback conventions are partially met] | Action: [Add `aria-label` to icon buttons like password toggle, logout, and notifications. We should also ensure tooltip components are used where shadcn-vue toast providers are properly setup]
