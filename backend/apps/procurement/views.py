@@ -259,14 +259,25 @@ class PurchaseOrderViewSet(viewsets.ModelViewSet):
         """Get PO statistics"""
         queryset = self.get_queryset()
         
+        # ⚡ Bolt: Combined multiple .count() queries into a single .aggregate() to reduce DB roundtrips
+        stats_agg = queryset.aggregate(
+            total=Count('id'),
+            draft=Count('id', filter=Q(status='draft')),
+            sent=Count('id', filter=Q(status='sent')),
+            acknowledged=Count('id', filter=Q(status='acknowledged')),
+            partially_received=Count('id', filter=Q(status='partially_received')),
+            received=Count('id', filter=Q(status='received')),
+            totalValue=Sum('total_amount')
+        )
+
         stats = {
-            'total': queryset.count(),
-            'draft': queryset.filter(status='draft').count(),
-            'sent': queryset.filter(status='sent').count(),
-            'acknowledged': queryset.filter(status='acknowledged').count(),
-            'partially_received': queryset.filter(status='partially_received').count(),
-            'received': queryset.filter(status='received').count(),
-            'totalValue': queryset.aggregate(total=Sum('total_amount'))['total'] or 0,
+            'total': stats_agg['total'],
+            'draft': stats_agg['draft'],
+            'sent': stats_agg['sent'],
+            'acknowledged': stats_agg['acknowledged'],
+            'partially_received': stats_agg['partially_received'],
+            'received': stats_agg['received'],
+            'totalValue': stats_agg['totalValue'] or 0,
         }
         
         return Response(stats)
