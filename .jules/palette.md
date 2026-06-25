@@ -1,0 +1,1 @@
+## 2024-05-15 - Login Form Accessibility Improvements | Learning: Missing id/for linkage and aria-labels on icon buttons negatively impacts screen readers. | Action: Add explicit for/id attributes to form inputs and aria-labels to icon-only buttons.
