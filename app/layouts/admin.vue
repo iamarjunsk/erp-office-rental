@@ -5,10 +5,10 @@
       <!-- Logo -->
       <div class="p-6 flex-shrink-0">
         <div class="flex items-center gap-3">
-          <div class="bg-[#0f172a] text-white p-2 rounded-lg">
+          <div class="bg-primary text-primary-foreground p-2 rounded-lg">
             <Icon name="lucide:building-2" class="w-6 h-6" />
           </div>
-          <span class="font-bold text-xl text-[#0f172a]">OfficeERP</span>
+          <span class="font-bold text-xl text-primary">OfficeERP</span>
         </div>
       </div>
 
@@ -19,38 +19,38 @@
           :key="item.name" 
           :to="item.href"
           class="flex items-center gap-3 px-4 py-3 rounded-lg text-[15px] font-medium transition-all duration-200"
-          :class="isActive(item.href) ? 'bg-[#0f172a] text-white shadow-lg shadow-gray-200' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'"
+          :class="isActive(item.href) ? 'bg-primary text-primary-foreground shadow-lg' : 'text-muted-foreground hover:bg-muted hover:text-foreground'"
         >
-          <Icon :name="item.icon" class="w-5 h-5" :class="isActive(item.href) ? 'text-white' : 'text-slate-400 group-hover:text-slate-600'" />
+          <Icon :name="item.icon" class="w-5 h-5" :class="isActive(item.href) ? 'text-primary-foreground' : 'text-muted-foreground group-hover:text-foreground'" />
           {{ item.name }}
         </NuxtLink>
       </nav>
 
       <!-- User Profile -->
       <div class="p-4 border-t border-border flex-shrink-0">
-        <div class="flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors group">
-          <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
-            <Icon name="lucide:user" class="w-5 h-5 text-slate-600" />
+        <div class="flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-muted cursor-pointer transition-colors group">
+          <div class="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
+            <Icon name="lucide:user" class="w-5 h-5 text-muted-foreground" />
           </div>
           <div class="flex-1 min-w-0">
-            <p class="text-sm font-semibold text-slate-900 truncate">{{ user?.first_name || 'User' }} {{ user?.last_name || '' }}</p>
-            <p class="text-xs text-slate-500 truncate group-hover:text-slate-700">{{ user?.email || 'Not logged in' }}</p>
+            <p class="text-sm font-semibold text-foreground truncate">{{ user?.first_name || 'User' }} {{ user?.last_name || '' }}</p>
+            <p class="text-xs text-muted-foreground truncate group-hover:text-foreground">{{ user?.email || 'Not logged in' }}</p>
           </div>
-          <button @click="logout" title="Logout" class="p-1 hover:bg-slate-100 rounded-lg transition-colors">
-            <Icon name="lucide:log-out" class="w-5 h-5 text-slate-400 hover:text-slate-900 transition-colors" />
+          <button @click="logout" title="Logout" aria-label="Logout" class="p-1 hover:bg-muted rounded-lg transition-colors">
+            <Icon name="lucide:log-out" class="w-5 h-5 text-muted-foreground hover:text-foreground transition-colors" />
           </button>
         </div>
       </div>
     </aside>
 
     <!-- Main Content - Scrolls independently -->
-    <main class="flex-1 md:ml-[280px] min-h-screen bg-slate-50/50">
+    <main class="flex-1 md:ml-[280px] min-h-screen bg-muted/50">
       <header class="h-16 border-b border-border bg-background flex items-center justify-between px-8 sticky top-0 z-10">
-        <h1 class="text-xl font-bold text-slate-800 capitalize">{{ $route.path.split('/').pop()?.replace('-', ' ') || 'Dashboard' }}</h1>
+        <h1 class="text-xl font-bold text-foreground capitalize">{{ $route.path.split('/').pop()?.replace('-', ' ') || 'Dashboard' }}</h1>
         <div class="flex items-center gap-4">
-          <button class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors relative">
+          <button aria-label="Notifications" class="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-full transition-colors relative">
             <Icon name="lucide:bell" class="w-5 h-5" />
-            <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+            <span class="absolute top-2 right-2 w-2 h-2 bg-destructive rounded-full border-2 border-background"></span>
           </button>
         </div>
       </header>

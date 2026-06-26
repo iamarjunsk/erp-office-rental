@@ -1,0 +1,1 @@
+## 2026-06-26 - Enhance Admin Layout Dark Mode and Accessibility | Learning: Hardcoded slate colors and missing aria-labels on icon-only buttons reduce accessibility and break dark mode. | Action: Replaced hardcoded tailwind colors with semantic variables (e.g. bg-primary, text-muted-foreground) and added aria-labels to bell/logout icons.
