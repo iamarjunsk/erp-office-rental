@@ -1,0 +1,1 @@
+## 2026-06-27 - Missing aria-labels on icon-only buttons | Learning: Key interactive icon-only buttons (like password visibility toggle, logout, and notifications bell) lack `aria-label` attributes, making them inaccessible to screen readers. | Action: Add descriptive `aria-label` attributes to these buttons to enhance accessibility compliance.
