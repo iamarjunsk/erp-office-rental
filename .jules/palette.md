@@ -1,0 +1,1 @@
+## 2026-06-28 - Auth Form Accessibility | Learning: Input fields on auth pages lack 'for'/'id' linkages and icon buttons lack focus states, impacting screen reader usage and keyboard navigation. | Action: Added 'for' and 'id' attributes to all auth form fields and applied 'focus-visible' utility classes and 'aria-label' to password visibility toggles.
