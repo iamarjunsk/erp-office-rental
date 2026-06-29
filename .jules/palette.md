@@ -1,0 +1,1 @@
+## 2026-06-29 - Dynamic Password Toggle Labels | Learning: Icon-only buttons need dynamic aria-labels for screen readers and tooltips to provide accurate feedback of current state. | Action: Added dynamic :aria-label and :title attributes to password toggle buttons.

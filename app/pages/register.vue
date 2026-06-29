@@ -45,7 +45,9 @@
                             <input v-model="form.password" :type="showPassword ? 'text' : 'password'" placeholder="••••••••"
                                 class="w-full pl-4 pr-12 py-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                 required />
-                            <button type="button" @click="showPassword = !showPassword" aria-label="Toggle password visibility"
+                            <button type="button" @click="showPassword = !showPassword"
+                                :aria-label="showPassword ? 'Hide password' : 'Show password'"
+                                :title="showPassword ? 'Hide password' : 'Show password'"
                                 class="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
                                 <Icon :name="showPassword ? 'lucide:eye-off' : 'lucide:eye'" class="w-5 h-5" />
                             </button>
@@ -59,7 +61,9 @@
                             <input v-model="form.password_confirm" :type="showPasswordConfirm ? 'text' : 'password'" placeholder="••••••••"
                                 class="w-full pl-4 pr-12 py-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                 required />
-                            <button type="button" @click="showPasswordConfirm = !showPasswordConfirm" aria-label="Toggle password visibility"
+                            <button type="button" @click="showPasswordConfirm = !showPasswordConfirm"
+                                :aria-label="showPasswordConfirm ? 'Hide password' : 'Show password'"
+                                :title="showPasswordConfirm ? 'Hide password' : 'Show password'"
                                 class="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
                                 <Icon :name="showPasswordConfirm ? 'lucide:eye-off' : 'lucide:eye'" class="w-5 h-5" />
                             </button>
