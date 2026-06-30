@@ -1,0 +1,1 @@
+## 2024-07-01 - Fix missing aria-labels on icon-only buttons | Learning: Login page has an eye icon button to toggle password visibility without an aria-label, which violates accessibility guidelines for screen readers. | Action: Add `aria-label="Toggle password visibility"` to the button in `app/pages/login.vue`.
