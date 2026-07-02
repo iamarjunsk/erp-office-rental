@@ -1,0 +1,1 @@
+## 2024-07-02 - Accessibility of Icon-Only Buttons | Learning: Users relying on screen readers miss the context of generic icon-only buttons without accessible names on the login and admin layouts. | Action: Add `aria-label` attributes to ensure equitable access and context for all users.
