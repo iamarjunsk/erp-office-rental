@@ -1,0 +1,1 @@
+## 2026-07-03 - [Form Accessibility] | Learning: [Auth form inputs missing explicit 'for' and 'id' linkages and toggle buttons missing 'aria-label' hinder screen reader accessibility] | Action: [Add 'id' to inputs, matching 'for' to labels, and 'aria-label' to icon buttons]
