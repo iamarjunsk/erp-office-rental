@@ -1,0 +1,1 @@
+## 2026-07-06 - Missing aria-label on Password Toggle | Learning: Icon-only buttons for toggling visibility are inaccessible to screen readers without aria-labels. | Action: Added aria-label to the login password toggle button to improve accessibility.
