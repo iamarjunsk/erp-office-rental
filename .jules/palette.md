@@ -1,0 +1,1 @@
+## 2026-07-07 - [Missing Accessibility Labels] | Learning: [Form inputs and icon buttons are missing accessible linkages and labels] | Action: [Add 'for'/'id' to labels and inputs, and 'aria-label' to icon-only buttons]
